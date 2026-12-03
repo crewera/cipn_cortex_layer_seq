@@ -66,3 +66,5 @@
 | (소급) | (소급) | 2.2s | OK | 〃 (Suppl 수정 확인) | `python make_vancouver_refs.py` |
 | (소급) | (소급) | 0.6s | OK | 원고 인용 번호 첫 등장 순서 검사 — 16이 15보다 앞, 23이 24·25보다 뒤로 어긋남 | `python -` |
 | (소급) | (소급) | 0.6s | OK | 문장 순서 수정 후 재검사 — 1–25 순서 일치 | `python -` |
+| 12:31:59 | 12:32:03 | 4.7s | OK | v0.3.0 커밋 + push + 태그 | `git add -A; git -c user.name=crewera -c user.email=114543235+crewera@users.noreply.github.com commit -q -m 'v0.3.0: English manuscript (Methods/Results/Discussion, Vancouver references), slimmer README, fix data attribution'; git push -q origin main; git -c user.name=crewera -c user.email=114543235+crewera@users.noreply.github.com tag -a v0.3.0 -m 'v0.3.0: English manuscript with Vancouver references'; git push -q origin v0.3.0; git log --format='%h %an' \| Select-Object -First 2` |
+| 12:32:09 | 12:32:10 | 0.8s | OK | GitHub Release v0.3.0 | `gh release create v0.3.0 --repo crewera/cipn_cortex_layer_seq --title 'v0.3.0' --notes-file C:\Users\crewe\AppData\Local\Temp\rel_v030.md` |
