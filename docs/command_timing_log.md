@@ -2,6 +2,10 @@
 
 모든 셸 명령의 시작/종료 시각(KST)과 소요 시간을 기록한다. `scripts/timed.ps1` 래퍼가 자동 누적한다.
 
+- `(소급)` 행은 래퍼 도입(11:36) 이전 명령으로, 도구가 반환한 소요 시간만 기록했다.
+- 파일 편집·조회 도구 호출은 셸 명령이 아니므로 제외했다.
+- 이 로그 자체를 커밋·push 하는 마지막 git 명령은 로그에 담을 수 없어 기록에서 제외했다 (약 3~5초).
+
 | 시작 | 종료 | 소요 | 상태 | 작업 | 명령 |
 |---|---|---|---|---|---|
 | (소급) | (소급) | 1.1s | OK | gh/git/python 환경 확인 | `gh auth status; git --version; python --version` |
@@ -34,3 +38,8 @@
 | 11:49:17 | 11:49:38 | 20.8s | OK | 그림 재생성 (Fig3 레이아웃) | `python 05_figures.py 2>&1 \| Select-String -NotMatch "UserWarning\|savefig"` |
 | 11:50:33 | 11:50:40 | 6.6s | OK | 층별 DE 재실행 (고삐핵 마커 플래그) | `python 04_layer_de.py` |
 | 11:50:40 | 11:51:01 | 21.0s | OK | 그림 최종 재생성 | `python 05_figures.py 2>&1 \| Select-String -NotMatch "UserWarning\|savefig"` |
+| 11:52:58 | 11:52:59 | 0.6s | OK | git add + 최초 커밋 (v0.1.0) | `git add -A; git -c user.name=crewera -c user.email=114543235+crewera@users.noreply.github.com commit -q -m "v0.1.0: paclitaxel Visium cortex layer analysis (GSE325554)"; git log --oneline; git count-objects -vH \| Select-String size-pack; git ls-files \| Measure-Object \| ForEach-Object Count` |
+| 11:53:20 | 11:53:30 | 9.5s | OK | GitHub 저장소 생성(private) + push | `gh repo create cipn_cortex_layer_seq --private --source . --remote origin --push --description "Layer-resolved cortical expression changes after paclitaxel (Visium, GSE325554) - v0.1.0"` |
+| 11:53:30 | 11:53:30 | 0.1s | exit 1 | 태그 v0.1.0 push | `git tag -a v0.1.0 -m "v0.1.0 initial release"; git push origin v0.1.0` |
+| 11:53:41 | 11:53:43 | 2.2s | OK | 태그 v0.1.0 생성/push (신원 지정) | `git -c user.name=crewera -c user.email=114543235+crewera@users.noreply.github.com tag -a v0.1.0 -m "v0.1.0 initial release"; git push origin v0.1.0` |
+| 11:53:43 | 11:53:44 | 1.5s | OK | GitHub Release v0.1.0 생성 | `gh release create v0.1.0 --title "v0.1.0" --notes-file CHANGELOG.md --verify-tag` |
