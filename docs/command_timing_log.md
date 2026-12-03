@@ -57,3 +57,12 @@
 | 12:15:12 | 12:15:12 | 0.3s | OK | v0.2.0 커밋 | `git add -A; git -c user.name=crewera -c user.email=crewera@users.noreply.github.com commit -q -m 'v0.2.0: paper-style README, anatomy overlay figure (Fig 6), summary tables, session log, fix corrupted pseudobulk gz'; git log --oneline \| Select-Object -First 3` |
 | 12:15:33 | 12:15:40 | 7.4s | exit -1 | 커밋 작성자 통일 + push + 태그 v0.2.0 | `git -c user.name=crewera -c user.email=114543235+crewera@users.noreply.github.com commit -q --amend --reset-author --no-edit; git push -q origin main; git -c user.name=crewera -c user.email=114543235+crewera@users.noreply.github.com tag -a v0.2.0 -m 'v0.2.0: paper-style README, Fig 6 anatomy overlay, summary tables, session log, gz fix'; git push -q origin v0.2.0; git log --format='%h %an <%ae>' \| Select-Object -First 2` |
 | 12:16:06 | 12:16:07 | 0.8s | OK | GitHub Release v0.2.0 | `gh release create v0.2.0 --repo crewera/cipn_cortex_layer_seq --title 'v0.2.0' --notes-file C:\Users\crewe\AppData\Local\Temp\rel_v020.md` |
+| (소급) | (소급) | 21.5s | OK | PubMed E-utilities로 후보 문헌 16건 조회 (1차) | `python refs.py` |
+| (소급) | (소급) | 2.6s | OK | GEO 레코드(기여자, 처치 기술)와 후보 PMID 8건 확인 — 일부는 다른 논문이 걸려 폐기 | `python refs2.py` |
+| (소급) | (소급) | 13.2s | OK | Wefel/Demaria/Gibson/Colvin/Pelkey/Chang/Spiegel 등 재조회 | `python refs3.py` |
+| (소급) | (소급) | 2.4s | OK | Crossref로 Benjamini-Hochberg, Matplotlib, statsmodels DOI 확인 | `python -` |
+| (소급) | (소급) | 1.9s | OK | 밴쿠버 참고문헌 25편 생성 (1차) | `python make_vancouver_refs.py` |
+| (소급) | (소급) | 1.5s | OK | 생성기 수정(제목 물음표, Suppl 중복) 후 재확인 | `python make_vancouver_refs.py` |
+| (소급) | (소급) | 2.2s | OK | 〃 (Suppl 수정 확인) | `python make_vancouver_refs.py` |
+| (소급) | (소급) | 0.6s | OK | 원고 인용 번호 첫 등장 순서 검사 — 16이 15보다 앞, 23이 24·25보다 뒤로 어긋남 | `python -` |
+| (소급) | (소급) | 0.6s | OK | 문장 순서 수정 후 재검사 — 1–25 순서 일치 | `python -` |

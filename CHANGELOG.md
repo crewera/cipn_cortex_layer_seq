@@ -2,6 +2,20 @@
 
 버전 표기는 [Semantic Versioning](https://semver.org/lang/ko/) 을 따릅니다. (0.x = 탐색 단계)
 
+## [0.3.0] - 2026-12-03
+
+영문 논문 원고 분리, README 간소화, 데이터 출처 표기 정정.
+
+### Added
+- `docs/Manuscript_R01.md` — 영문 원고(Methods, Results, Discussion). 본문 인용은 [1] 형식의 번호이며 첫 등장 순서를 따르고, 참고문헌 25편은 밴쿠버 형식. 문헌은 PubMed(E-utilities)와 Crossref로 직접 확인
+- `scripts/make_vancouver_refs.py` — PMID 목록에서 밴쿠버 형식 참고문헌을 생성
+
+### Changed
+- README에서 Methods/Results/Discussion을 제거하고 요약, 한계, 재현 방법 중심으로 간소화 (v0.2.0 README는 `Archive/README_v0.2.0.md`)
+
+### Fixed
+- 데이터 출처 표기 정정: 연결된 논문(*Aging Cell* 2023;22(7):e13832)의 제1저자는 **Ahire C**이며, GEO GSE325554의 제출 기여자(Csiszar A, Ungvari Z, Patai R, Gautam T, Kiss T)와 구분해 표기. 이전 README는 둘을 혼동해 "Ungvari, Csiszar 외"를 논문 저자로 적었음
+
 ## [0.2.0] - 2026-12-03
 
 논문 형식(Methods/Results) README, 해부학 오버레이 그림, 세션 로그 추가.

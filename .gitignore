@@ -7,3 +7,6 @@ __pycache__/
 
 # exploration images (scripts are kept)
 Archive/exploration/*.png
+
+# scratch output of scripts/make_vancouver_refs.py
+docs/_refs_vancouver.md
