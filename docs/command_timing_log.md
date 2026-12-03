@@ -43,3 +43,14 @@
 | 11:53:30 | 11:53:30 | 0.1s | exit 1 | 태그 v0.1.0 push | `git tag -a v0.1.0 -m "v0.1.0 initial release"; git push origin v0.1.0` |
 | 11:53:41 | 11:53:43 | 2.2s | OK | 태그 v0.1.0 생성/push (신원 지정) | `git -c user.name=crewera -c user.email=114543235+crewera@users.noreply.github.com tag -a v0.1.0 -m "v0.1.0 initial release"; git push origin v0.1.0` |
 | 11:53:43 | 11:53:44 | 1.5s | OK | GitHub Release v0.1.0 생성 | `gh release create v0.1.0 --title "v0.1.0" --notes-file CHANGELOG.md --verify-tag` |
+| 12:04:44 | 12:04:45 | 0.8s | exit 1 | 요약 통계 계산 (Methods/Results용) | `python 06_summary_stats.py` |
+| 12:05:18 | 12:05:24 | 6.4s | OK | pseudobulk gzip 손상 수정: 안전 저장으로 DE 재실행 | `python 04_layer_de.py` |
+| 12:05:24 | 12:05:24 | 0.1s | exit 1 | gz 무결성 검증 | `python -c "from common import *; print({p.name: gzip_ok(p) for p in PROC.glob(\"*.gz\")})"` |
+| 12:05:24 | 12:05:28 | 4.0s | exit 1 | 요약 통계 계산 (Methods/Results용) | `python 06_summary_stats.py` |
+| 12:05:40 | 12:05:41 | 1.8s | OK | gz 무결성 검증 (data/ 전체) | `python check_integrity.py` |
+| 12:05:41 | 12:05:49 | 7.7s | exit -1 | 요약 통계 계산 (Methods/Results용) 재실행 | `python 06_summary_stats.py 2>&1 \| Select-String -Pattern "contrast\|Ctrl1-Ctrl2\|PTX1-PTX2\|PTX-Ctrl\|expected_layer\|peak\|^\s*(L1\|L2/3\|L4\|L5\|L6)\s+(up\|down)\|layer +direction" -SimpleMatch:$false \| Select-Object -First 5` |
+| 12:06:51 | 12:06:58 | 7.2s | OK | 요약 통계 최종 실행 (귀무 기대 SD 추가) | `python 06_summary_stats.py > ..\data\processed\summary\_run_output.txt 2>&1` |
+| 12:07:59 | 12:08:01 | 2.4s | OK | Fig.6 해부학 오버레이 생성 (1차) | `python 07_anatomy_figure.py 2>&1 \| Select-String -NotMatch "UserWarning\|savefig\|Glyph"` |
+| 12:08:48 | 12:08:50 | 2.4s | OK | Fig.6 해부학 오버레이 생성 (2차: 라벨/범례 수정) | `python 07_anatomy_figure.py 2>&1 \| Select-String -NotMatch "UserWarning\|savefig\|Glyph"` |
+| 12:09:09 | 12:09:12 | 2.4s | OK | Fig.6 해부학 오버레이 생성 (3차: 최종 다듬기) | `python 07_anatomy_figure.py 2>&1 \| Select-String -NotMatch "UserWarning\|savefig\|Glyph"` |
+| 12:14:34 | 12:14:36 | 1.9s | OK | gz 무결성 검사 (v0.2.0 릴리스 전) | `python scripts/check_integrity.py` |

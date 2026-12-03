@@ -4,7 +4,7 @@
 - **목표**: 공개 Visium 데이터(GSE325554)로 paclitaxel 처치 마우스 신피질의 layer(L1, L2/3, L4, L5, L6)별 발현 차이를 도식화하고 GitHub(`cipn_cortex_layer_seq`)에 공개
 - **주요 환경**: Windows, Python 3.11 (numpy/pandas/scipy/sklearn/statsmodels/matplotlib), PowerShell, `gh` CLI
 - **핵심 진입 파일**: `README.md`, `scripts/02_assign_layers.py`, `scripts/04_layer_de.py`, `scripts/05_figures.py`
-- **현재 버전**: v0.1.0
+- **현재 버전**: v0.2.0
 
 ## 2. Active Working Files
 - `scripts/01_download_geo.py` → `data/raw/GSE325554/` (gitignore)
@@ -13,10 +13,24 @@
 - `scripts/04_layer_de.py` → `data/processed/layer_de_*.csv*`, `pseudobulk_*`
 - `scripts/05_figures.py` → `figures/fig1–fig5*.png`
 - `scripts/timed.ps1` → `docs/command_timing_log.md` (명령 시작/종료/소요 시간 자동 기록)
-- `docs/chat_log.md` (세션 대화 기록)
+- `scripts/06_summary_stats.py` → `data/processed/summary/T1–T9*.csv` (README 본문 표)
+- `scripts/07_anatomy_figure.py` → `figures/fig6_anatomy_layer_overlay.png`
+- `scripts/check_integrity.py` (gz 무결성 검사)
+- `docs/session_log.md` (요청·응답·명령 시각 로그, 턴마다 갱신), `docs/chat_log.md` (대화 요약)
 - `Archive/exploration/` (탐색 단계 스크립트)
 
 ## 3. Change History
+### [2026-12-03] v0.2.0 — 논문 형식 README, 해부학 오버레이 그림, 세션 로그
+- **작업 내용**:
+  - README를 Methods/Results 논문 형식으로 재작성(이전 버전은 `Archive/README_v0.1.0.md`). 모든 수치는 `data/processed/summary/` 표와 `layer_de_all.csv.gz`에서 직접 확인
+  - Fig. 6: 실제 PTX2 H&E 위에 layer를 입히고 층별 패널 변화 칩을 붙임
+  - **버그 수정**: v0.1.0의 `pseudobulk_counts.csv.gz`가 손상(동기화 폴더에 직접 쓰다 깨짐) → `safe_to_csv_gz()`로 재생성, `check_integrity.py` 26개 파일 전부 통과. v0.1.0 태그에는 손상본이 남음
+  - `docs/session_log.md` 신설(요청·응답·명령 시각을 있는 그대로 기록, 이후 매 턴 갱신)
+- **핵심 결과(탐색적)**: 층 전체 변화 폭은 처치 없음 기대 SD의 1.04–1.21배. 명목 p<0.01 유전자 수는 L5·L6에서 우연 기대의 약 1.8–2.0배, L1은 기대 이하. IEG·시냅스 패널 감소, OXPHOS·수초 증가는 5개 층 공통 방향. *Cdkn2a*, *Tnf*, *Il1b*, *Il6*, *Ccl2*, *Lcn2*, *Gdf15* 는 발현 저조로 검정 불가
+- **수정/생성 파일**: `README.md`, `VERSION`, `CHANGELOG.md`, `scripts/{04_layer_de,common,06_summary_stats,07_anatomy_figure,check_integrity}.py`, `figures/fig6_*`, `data/processed/summary/`, `docs/session_log.md`
+- **산출물 상태**: README v0.2.0, Fig. 1–6 완료, GitHub(private) 업로드·태그 v0.2.0 진행
+- **Next Step**: 층 경계 ±0.05 민감도 분석, deconvolution(GSE325488 scRNA-seq 참조), 조직학적 수동 주석과 비교, 공개 범위(public) 전환은 사용자 확인 후
+
 ### [2026-12-03] v0.1.0 — 최초 분석 및 공개
 - **작업 내용**:
   - 공개 데이터 탐색: rodent 피질 layer 해상도 + 항암제 처치 데이터는 GSE325554(paclitaxel chemobrain, Visium)가 유일하게 적합. CIPN 통증 표현형 코호트는 아님(README에 명시)

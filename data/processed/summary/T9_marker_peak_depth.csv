@@ -1,0 +1,16 @@
+expected_layer,gene,peak_depth
+L1,Ndnf,0.05
+L1,Reln,0.25
+L2/3,Cux2,0.25
+L2/3,Calb1,0.25
+L2/3,Rasgrf2,0.25
+L2/3,Satb2,0.95
+L4,Rorb,0.35
+L5,Bcl11b,0.75
+L5,Fezf2,0.65
+L5,Crym,0.75
+L5,Pcp4,0.75
+L6,Foxp2,0.85
+L6,Tle4,0.95
+L6,Ntsr1,0.85
+L6,Nr4a2,0.95

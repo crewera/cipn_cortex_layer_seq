@@ -2,6 +2,24 @@
 
 버전 표기는 [Semantic Versioning](https://semver.org/lang/ko/) 을 따릅니다. (0.x = 탐색 단계)
 
+## [0.2.0] - 2026-12-03
+
+논문 형식(Methods/Results) README, 해부학 오버레이 그림, 세션 로그 추가.
+
+### Added
+- README를 논문 형식으로 재작성 (Abstract, Methods 1.1–1.8, Results 2.1–2.6, Discussion/한계, 재현 방법). 이전 README는 `Archive/README_v0.1.0.md`
+- `scripts/06_summary_stats.py` 와 `data/processed/summary/T1–T9*.csv` — 본문 표의 원 수치 (시료 QC, 층별 스팟·UMI, DE 요약, 패널 요약, 층 간 상관, 잡음 기준선 등)
+- `scripts/07_anatomy_figure.py` 와 `figures/fig6_anatomy_layer_overlay.png` — 실제 PTX2 조직 이미지 위에 layer를 입히고 층별 패널 변화 칩을 붙인 도식
+- `scripts/check_integrity.py` — `data/` 아래 gz 파일 무결성 검사
+- `docs/session_log.md` — 세션의 요청·응답·명령을 시각과 함께 기록한 로그
+
+### Fixed
+- **v0.1.0 에 포함된 `data/processed/pseudobulk_counts.csv.gz` 가 손상(gzip 해제 불가)되어 있던 문제.** 동기화 폴더에 압축 파일을 직접 쓰다 깨진 것이며, 임시 폴더에 쓰고 검증한 뒤 옮기는 `safe_to_csv_gz()` 로 재생성했다. DE 수치는 이전과 동일하다. v0.1.0 태그에는 손상된 파일이 그대로 남아 있으므로 v0.2.0 이상을 사용할 것
+- `04_layer_de.py` 의 gz 출력 2개에 `safe_to_csv_gz` 적용
+
+### Known limitations
+- 0.1.0 과 동일 (chemobrain 모델, n = 2, 규칙 기반 layer 주석). 층 경계 민감도 분석과 deconvolution은 미수행
+
 ## [0.1.0] - 2026-12-03
 
 최초 공개.

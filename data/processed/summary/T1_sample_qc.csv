@@ -1,0 +1,5 @@
+sample,group,gsm,spots_in_tissue,median_umi_per_spot,median_genes_per_spot,cortical_spots,cortical_fraction,median_depth_thickness_pitch
+Ctrl1,Ctrl,GSM9608398,2453,7258.0,2957.0,623,0.254,6.037942547101774
+Ctrl2,Ctrl,GSM9608399,2700,12272.0,4000.5,910,0.337,6.808511845069161
+PTX1,PTX,GSM9608400,2636,15364.5,4724.5,817,0.31,7.038237175486441
+PTX2,PTX,GSM9608401,2770,13307.5,4352.0,979,0.353,10.618814884567811

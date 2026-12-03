@@ -1,0 +1,6 @@
+layer,pooled_within_sigma,expected_null_sd_of_PTX-Ctrl,observed_sd_of_PTX-Ctrl,ratio_obs/exp
+L1,0.422,0.422,0.438,1.04
+L2/3,0.26,0.26,0.292,1.12
+L4,0.287,0.287,0.312,1.09
+L5,0.238,0.238,0.289,1.21
+L6,0.241,0.241,0.281,1.17

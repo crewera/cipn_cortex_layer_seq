@@ -37,7 +37,7 @@ pb = {k: np.bincount(inv, weights=v, minlength=len(uniq)) for k, v in pb.items()
 print("duplicate symbols collapsed:", len(genes) - len(uniq))
 genes = uniq
 tab = pd.DataFrame({f"{l}|{y}": v for (l, y), v in pb.items()}, index=genes)
-tab.to_csv(PROC / "pseudobulk_counts.csv.gz", compression="gzip")
+safe_to_csv_gz(tab, PROC / "pseudobulk_counts.csv.gz")
 pd.DataFrame([{"sample": k[0], "layer": k[1], "n_spots": v, "umi": int(pb[k].sum())} for k, v in nspots.items()]).to_csv(PROC / "pseudobulk_summary.csv", index=False)
 
 import re
@@ -79,5 +79,5 @@ for lay in LAYERS:
     allres.append(res)
     nsig = ((res.p < 0.01) & res.concordant4 & (res.log2FC.abs() > 0.5))
     print(f"{lay}: genes tested {len(res)}, p<0.01&concordant&|log2FC|>0.5 = {nsig.sum()} (up {(nsig & (res.log2FC > 0)).sum()}, down {(nsig & (res.log2FC < 0)).sum()}), FDR<0.1: {(res.fdr < 0.1).sum()}")
-pd.concat(allres).to_csv(PROC / "layer_de_all.csv.gz", index=False, compression="gzip")
+safe_to_csv_gz(pd.concat(allres), PROC / "layer_de_all.csv.gz", index=False)
 print(pd.read_csv(PROC / "pseudobulk_summary.csv").pivot(index="sample", columns="layer", values="n_spots"))

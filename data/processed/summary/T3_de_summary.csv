@@ -1,0 +1,6 @@
+layer,genes_tested,concordant4,sig_up,sig_down,sig_up_clean,sig_down_clean,fdr<0.1,fdr<0.1_genes
+L1,12785,4632,30,11,25,11,1,Ttr
+L2/3,12629,5208,98,27,87,20,0,
+L4,12598,4737,65,61,60,56,0,
+L5,12646,4983,142,59,125,51,3,"Gng8,Gm5741,Gpr151"
+L6,12647,4972,134,53,125,50,2,"Ttr,Hbb-bs"
