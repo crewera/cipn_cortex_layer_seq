@@ -1,0 +1,9 @@
+# raw GEO files (re-download with scripts/01_download_geo.py)
+data/raw/
+
+# python
+__pycache__/
+*.pyc
+
+# exploration images (scripts are kept)
+Archive/exploration/*.png
